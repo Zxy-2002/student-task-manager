@@ -12,12 +12,14 @@ const { createTaskStore, PRIORITIES } = require('./tasks');
 const { parseAdminIds, roleFor, requireAuth, requirePermission } = require('./rbac');
 const { issueToken, verifyCsrf } = require('./csrf');
 
-// TRUST_PROXY: empty, "0" or "false" = off; a positive integer = number of proxy hops to trust;
-// any other value (e.g. "1" or "true") = trust one hop. Previously "0" turned it ON (Number("0") || 1).
+// TRUST_PROXY: empty, "0" or "false" = off; "true" = trust one hop; a positive integer = number of hops.
+// Anything else (e.g. "yes", "1.5", "-1") is rejected at startup so a typo can't silently trust a proxy.
 function parseTrustProxy(raw) {
   const v = String(raw ?? '').trim().toLowerCase();
   if (v === '' || v === '0' || v === 'false') return 0;
-  return /^\d+$/.test(v) ? Number(v) : 1;
+  if (v === 'true') return 1;
+  if (/^\d+$/.test(v)) return Number(v);
+  throw new Error(`Invalid TRUST_PROXY value "${raw}": use 0/false, true, or a positive integer`);
 }
 
 function createApp(options = {}) {
