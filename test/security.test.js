@@ -263,3 +263,12 @@ test('TRUST_PROXY: empty, 0 and false keep trust proxy off; 1/true/N turn it on'
   assert.equal(trust('true'), 1);
   assert.equal(trust('2'), 2);
 });
+
+test('TRUST_PROXY: invalid values are rejected at startup', () => {
+  for (const TRUST_PROXY of ['yes', '1.5', '-1', 'on']) {
+    assert.throws(
+      () => createApp({ flagsPath: tempFlags({}), env: { NODE_ENV: 'test', TRUST_PROXY } }),
+      /Invalid TRUST_PROXY/
+    );
+  }
+});
