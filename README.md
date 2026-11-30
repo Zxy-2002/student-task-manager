@@ -61,7 +61,7 @@ GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**.
 | `GITHUB_CALLBACK_URL` | `http://localhost:3000/auth/github/callback` | `https://<host>/auth/github/callback` | Must match the OAuth App exactly. Defaults to the localhost URL when unset. |
 | `SESSION_SECRET` | random, 32+ chars | random, 32+ chars | Generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. |
 | `ADMIN_GITHUB_IDS` | your numeric id | numeric ids of admins | Comma-separated **numeric** ids from `https://api.github.com/users/<username>` (non-numeric entries are ignored). |
-| `TRUST_PROXY` | empty | `1` | Needed behind the host's HTTPS proxy, otherwise the `Secure` session cookie is not set and login fails with `/?login=failed`. Empty, `0` or `false` = off. |
+| `TRUST_PROXY` | empty | `1` | Needed behind the host's HTTPS proxy, otherwise the `Secure` session cookie is not set and login fails with `/?login=failed`. Empty, `0` or `false` = off; `true` or a positive integer = on; any other value stops the app at startup. |
 | `DEV_LOGIN` | `1` (optional) | leave unset | Enables `POST /auth/dev-login` (open `http://localhost:3000/?dev`). Ignored when `NODE_ENV=production`. |
 
 In production the app **refuses to start** if `SESSION_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` or `GITHUB_CALLBACK_URL` is missing, or if `SESSION_SECRET` is shorter than 32 characters.
